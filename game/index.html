@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #141126;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #wrap {
+    width: min(1280px, 100vw);
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    background: #1b1830;
+  }
+  p {
+    color: #b8b0a0;
+    text-align: center;
+    margin: 10px 0 2px;
+    font-size: 15px;
+  }
+  /* At exactly the game's own size the canvas fills the window edge to
+     edge, which is how the entry screenshots are taken. */
+  @media (max-height: 820px) {
+    #wrap { width: 1280px; padding: 0; }
+    canvas { border-radius: 0; box-shadow: none; }
+    p { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <p>Twin Lanterns — four hand-painted picture pairs. Click either picture to mark a
+     difference; the mouse carries a magnifying lens, and H spends a hint.</p>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
